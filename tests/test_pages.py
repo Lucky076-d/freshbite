@@ -77,3 +77,13 @@ def test_order_tracking_and_delivery_disclaimers_present(client):
 
     delivery_body = client.get("/delivery").get_data(as_text=True)
     assert "Navigation not connected" in delivery_body
+
+
+def test_unknown_browser_route_renders_friendly_html_404(client):
+    """Verify unknown non-API routes render a friendly HTML 404 page."""
+    res = client.get("/this-page-does-not-exist")
+    assert res.status_code == 404
+    assert res.mimetype == "text/html"
+    body = res.get_data(as_text=True)
+    assert "404" in body
+    assert "Back to Homepage" in body

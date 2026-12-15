@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: freshbite
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "backend:create_app()" --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: DEFAULT_CITY_SLUG
+        value: haldwani
+      - key: SECRET_KEY
+        generateValue: true

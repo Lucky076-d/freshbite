@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from flask import Flask
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from backend.extensions import csrf, db, login_manager
 from backend.routes.health import health_bp
@@ -36,6 +37,11 @@ def create_app(
     if config_cls is ProductionConfig and not app.config.get("SECRET_KEY"):
         raise RuntimeError(
             "SECRET_KEY environment variable must be set in production."
+        )
+
+    if config_cls is ProductionConfig:
+        app.wsgi_app = ProxyFix(
+            app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1
         )
 
     # Initialize extensions

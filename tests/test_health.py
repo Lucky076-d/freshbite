@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy.engine import URL
 from sqlalchemy.exc import SQLAlchemyError
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from backend import create_app
 from backend.extensions import db
@@ -102,3 +103,32 @@ def test_build_mysql_url_uses_sqlalchemy_url(monkeypatch):
     assert url.database == "freshbite"
     assert url.username == "fb_user"
     assert url.password == "s3cr3t@pw"
+
+
+def test_production_app_security_and_no_db_startup(monkeypatch):
+    """Verify ProductionConfig enables secure cookies, ProxyFix, and starts without DB."""
+    monkeypatch.setenv("SECRET_KEY", "unit-test-production-secret-key")
+    for key in ("DB_HOST", "DB_PORT", "DB_NAME", "DB_USER", "DB_PASSWORD"):
+        monkeypatch.delenv(key, raising=False)
+
+    prod_app = create_app("production")
+    assert prod_app.config["DEBUG"] is False
+    assert prod_app.config["SESSION_COOKIE_SECURE"] is True
+    assert prod_app.config["SESSION_COOKIE_HTTPONLY"] is True
+    assert prod_app.config["REMEMBER_COOKIE_SECURE"] is True
+    assert prod_app.config["PREFERRED_URL_SCHEME"] == "https"
+    assert isinstance(prod_app.wsgi_app, ProxyFix)
+
+    prod_client = prod_app.test_client()
+    health_res = prod_client.get("/api/v1/health")
+    assert health_res.status_code == 200
+
+    db_res = prod_client.get("/api/v1/health/db")
+    assert db_res.status_code == 503
+    assert db_res.get_json() == {
+        "success": False,
+        "error": {
+            "code": "DATABASE_UNAVAILABLE",
+            "message": "Database connection is unavailable.",
+        },
+    }

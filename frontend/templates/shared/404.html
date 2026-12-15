@@ -1,0 +1,23 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import empty_state %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 640px;">
+    {{ empty_state(
+      "404 — Page Not Found",
+      "The FreshBite page you requested could not be found. Choose a page below to continue browsing.",
+      icon="bi-compass",
+      action_label="Back to Homepage",
+      action_href="/"
+    ) }}
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;">
+      <a href="/restaurants" class="btn btn-outline btn-sm">Browse Restaurants</a>
+      <a href="/ai" class="btn btn-outline btn-sm">AI Previews</a>
+      <a href="/restaurant" class="btn btn-outline btn-sm">Restaurant Dashboard</a>
+      <a href="/delivery" class="btn btn-outline btn-sm">Delivery Dashboard</a>
+      <a href="/admin" class="btn btn-outline btn-sm">Admin Dashboard</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

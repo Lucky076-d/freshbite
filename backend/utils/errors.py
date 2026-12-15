@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from flask import Flask
+from flask import Flask, render_template, request
 from flask_wtf.csrf import CSRFError
 from werkzeug.exceptions import HTTPException
 
@@ -57,6 +57,14 @@ def register_error_handlers(app: Flask) -> None:
     @app.errorhandler(HTTPException)
     def handle_http_exception(exc: HTTPException):
         status_code = exc.code or 500
+        if status_code == 404 and not request.path.startswith("/api/"):
+            return (
+                render_template(
+                    "shared/404.html",
+                    page_title="404 Page Not Found — FreshBite",
+                ),
+                404,
+            )
         return error_response(
             code=_http_error_code(exc),
             message=exc.description or exc.name or "HTTP error.",

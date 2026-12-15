@@ -102,6 +102,13 @@ class ProductionConfig(BaseConfig):
     """Production configuration with strict secret enforcement."""
 
     DEBUG: bool = False
+    PREFERRED_URL_SCHEME: str = "https"
+    SESSION_COOKIE_SECURE: bool = True
+    SESSION_COOKIE_HTTPONLY: bool = True
+    SESSION_COOKIE_SAMESITE: str = "Lax"
+    REMEMBER_COOKIE_SECURE: bool = True
+    REMEMBER_COOKIE_HTTPONLY: bool = True
+    WTF_CSRF_SSL_STRICT: bool = True
     SQLALCHEMY_DATABASE_URI: URL | str = build_mysql_url()
     SQLALCHEMY_ENGINE_OPTIONS: dict[str, object] = {
         **BaseConfig.SQLALCHEMY_ENGINE_OPTIONS,

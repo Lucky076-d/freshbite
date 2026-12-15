@@ -5,6 +5,8 @@ Exposes only the two required Phase 0 endpoints:
 - ``GET /api/v1/health/db``
 """
 
+import os
+
 from flask import Blueprint, current_app
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -30,6 +32,15 @@ def health_check():
 @health_bp.get("/health/db")
 def database_health_check():
     """Verify MySQL connectivity by running ``SELECT 1``."""
+    if db.engine.url.drivername.startswith("mysql") and not (
+        os.getenv("DB_HOST") or os.getenv("DB_NAME")
+    ):
+        return error_response(
+            code="DATABASE_UNAVAILABLE",
+            message="Database connection is unavailable.",
+            status_code=503,
+        )
+
     try:
         db.session.execute(text("SELECT 1"))
     except SQLAlchemyError as exc:
