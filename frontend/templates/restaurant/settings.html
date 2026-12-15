@@ -1,0 +1,29 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import form_field %}
+
+{% block content %}
+<article class="card card-body" style="max-width:680px;">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Restaurant Profile &amp; Settings (Demo)</h2>
+  <form id="rest-settings-form" novalidate>
+    {{ form_field("rest-set-name", "name", "Restaurant Name", value="Kumaon Hearth Kitchen", required=True) }}
+    <div class="form-group">
+      <label class="form-label" for="rest-set-locality">Haldwani Locality (Sample data)</label>
+      <select id="rest-set-locality" class="form-control"></select>
+    </div>
+    {{ form_field("rest-set-phone", "phone", "Contact Phone (10 digits)", value="9876500001", required=True) }}
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      {{ form_field("rest-set-open", "opens_at", "Opens At", value="10:00", required=True) }}
+      {{ form_field("rest-set-close", "closes_at", "Closes At", value="22:30", required=True) }}
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; margin-bottom:16px; cursor:pointer;">
+      <input id="rest-set-is-open" type="checkbox" checked>
+      <span>Accepting sample orders (Kitchen Open)</span>
+    </label>
+    <button type="submit" class="btn btn-primary">Save Kitchen Settings (Demo)</button>
+  </form>
+</article>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/restaurant_dashboard.js') }}"></script>
+{% endblock %}

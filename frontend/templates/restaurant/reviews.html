@@ -1,0 +1,18 @@
+{% extends "shared/base_dashboard.html" %}
+
+{% block content %}
+<section class="card card-body">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:16px;">
+    <div>
+      <h2 style="font-size:1.15rem; margin:0;">Customer Reviews (Sample data)</h2>
+      <p class="text-muted" style="margin:2px 0 0; font-size:0.85rem;">Post a local demo reply to customer feedback.</p>
+    </div>
+    <span class="badge badge-success">4.7 Avg Rating</span>
+  </div>
+  <div id="rest-reviews-list" style="display:grid; gap:12px;"></div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/restaurant_dashboard.js') }}"></script>
+{% endblock %}

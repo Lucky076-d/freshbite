@@ -1,0 +1,11 @@
+# Future-phase dependencies (Phases 5-6). Do NOT install in Phase 0.
+# Phase 5: AI & data science features
+pandas
+numpy
+scikit-learn
+
+# Phase 6: Route optimization & road network analysis
+scipy
+ortools
+osmnx
+networkx

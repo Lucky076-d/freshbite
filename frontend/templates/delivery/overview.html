@@ -1,0 +1,50 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import dashboard_card %}
+
+{% block content %}
+<section class="card card-body" style="margin-bottom:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+  <div>
+    <h2 style="font-size:1.1rem; margin:0;">Partner Availability (Demo)</h2>
+    <p class="text-muted" style="margin:2px 0 0; font-size:0.85rem;" id="del-online-hint">
+      Toggle online/offline to simulate receiving delivery offers in Haldwani.
+    </p>
+  </div>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <span class="badge" id="del-online-badge">Online</span>
+    <button type="button" class="btn btn-primary" id="del-online-toggle">Go Offline</button>
+  </div>
+</section>
+
+<div class="kpi-grid">
+  {{ dashboard_card("Today's Deliveries", "4", "Sample completed + active", "bi-box2-check", id="del-kpi-today") }}
+  {{ dashboard_card("Pending Requests", "2", "Awaiting response", "bi-bell", id="del-kpi-requests") }}
+  {{ dashboard_card("Today's Earnings (Sample)", "Rs 245", "Demo partner payouts", "bi-wallet2", id="del-kpi-earnings") }}
+  {{ dashboard_card("Partner Rating", "4.8 / 5", "Sample customer ratings", "bi-star-fill", id="del-kpi-rating") }}
+</div>
+
+<div class="two-col-layout checkout-grid">
+  <section class="card card-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 style="font-size:1.15rem; margin:0;">Active &amp; Today's Deliveries (Sample data)</h2>
+      <a href="/delivery/requests" class="btn btn-outline btn-sm">View Requests</a>
+    </div>
+    <div id="del-active-list" style="display:grid; gap:12px;"></div>
+  </section>
+
+  <section class="card card-body">
+    <h2 style="font-size:1.15rem; margin-bottom:12px;">Map &amp; Route Placeholder (Phase 6)</h2>
+    <div class="map-placeholder">
+      <i class="bi bi-signpost-split text-primary" style="font-size:2rem;" aria-hidden="true"></i>
+      <strong style="color:var(--color-charcoal);">Navigation not connected</strong>
+      <p class="text-muted" style="margin:0; font-size:0.875rem;">
+        OpenStreetMap + Leaflet route display, A* road paths, and OR-Tools multi-stop sequencing will be added in Phase 6.
+      </p>
+      <span class="badge badge-outline">Haldwani Corridor (Sample data)</span>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/delivery_dashboard.js') }}"></script>
+{% endblock %}

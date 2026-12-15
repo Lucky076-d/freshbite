@@ -1,0 +1,20 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import dashboard_card, data_table %}
+
+{% block content %}
+<div class="kpi-grid">
+  {{ dashboard_card("Gross Volume (Sample)", "Rs 9,48,500", "Demo total", "bi-cash") }}
+  {{ dashboard_card("Platform Commission (15%)", "Rs 1,42,275", "Sample rate", "bi-percent") }}
+  {{ dashboard_card("COD Orders", "62%", "Sample split", "bi-wallet2") }}
+  {{ dashboard_card("Demo Online Payments", "38%", "Mock gateway split", "bi-credit-card") }}
+</div>
+
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Recent Payment &amp; Commission Breakdown (Sample data)</h2>
+  {{ data_table(["Order", "Restaurant", "Method", "Order Total", "Commission (15%)", "Status"], "adm-payments-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

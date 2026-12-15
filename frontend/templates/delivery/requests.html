@@ -1,0 +1,20 @@
+{% extends "shared/base_dashboard.html" %}
+
+{% block content %}
+<section class="card card-body">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+    <div>
+      <h2 style="font-size:1.15rem; margin:0;">New Delivery Requests (Sample data)</h2>
+      <p class="text-muted" style="margin:2px 0 0; font-size:0.85rem;">
+        Full customer delivery address is revealed only after accepting the delivery request.
+      </p>
+    </div>
+    <span class="badge badge-primary" id="del-req-count">0 pending</span>
+  </div>
+  <div id="del-requests-list" style="display:grid; gap:12px;"></div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/delivery_dashboard.js') }}"></script>
+{% endblock %}

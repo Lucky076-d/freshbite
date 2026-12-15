@@ -1,0 +1,46 @@
+{# Reusable dashboard sidebar; expects role_label, nav_items, active_sidebar #}
+<div class="sidebar-backdrop" id="fb-sidebar-backdrop"></div>
+<aside class="dashboard-sidebar" id="fb-sidebar" aria-label="{{ role_label }} navigation">
+  <div class="sidebar-header">
+    <a href="/" class="sidebar-brand">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="FreshBite" width="30" height="30">
+      <span>FreshBite</span>
+    </a>
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm sidebar-close-btn"
+      id="fb-sidebar-close"
+      aria-label="Close sidebar"
+      style="color: var(--color-white);"
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-role-tag">{{ role_label }}</div>
+
+  <nav class="sidebar-nav">
+    {% for item in nav_items %}
+      <a
+        href="{{ item.href }}"
+        class="sidebar-link {% if active_sidebar == item.key %}is-active{% endif %}"
+      >
+        <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+        <span>{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="sidebar-footer">
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn btn-outline btn-sm btn-block" data-reset-demo>
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span>Reset demo</span>
+      </button>
+      <a href="/" class="btn btn-primary btn-sm btn-block">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <span>Back to Customer Site</span>
+      </a>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,24 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body" style="margin-bottom:20px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+    <div>
+      <h2 style="font-size:1.15rem; margin:0;">Low-Stock Alerts (Sample data)</h2>
+      <p class="text-muted" style="margin:2px 0 0; font-size:0.85rem;">Ingredients at or below threshold appear here for quick restocking.</p>
+    </div>
+    <span class="badge badge-primary" id="inv-low-count">0 alerts</span>
+  </div>
+  <div id="inv-alerts-list" style="display:grid; gap:10px; margin-top:12px;"></div>
+</section>
+
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Ingredient Stock Overview</h2>
+  {{ data_table(["Ingredient", "Current Stock", "Threshold", "Expiry Date", "Status", "Quick Restock"], "rest-inventory-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/restaurant_dashboard.js') }}"></script>
+{% endblock %}

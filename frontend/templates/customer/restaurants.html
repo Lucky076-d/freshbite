@@ -1,0 +1,100 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import empty_state %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Restaurants in <span data-location-label>Haldwani</span></h1>
+        <p class="section-subtitle">Fictional kitchens and sample localities for Phase 1 demonstration</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label class="form-label" for="rest-sort" style="margin:0;">Sort by</label>
+        <select id="rest-sort" class="form-control" style="width:auto;">
+          <option value="popularity">Popularity</option>
+          <option value="rating">Highest Rating</option>
+          <option value="deliveryTime">Fastest Delivery</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="two-col-layout">
+      <aside class="card card-body" aria-label="Restaurant filters">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2 style="font-size:1.05rem; margin:0;">Filters</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="rest-clear-filters">Reset</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rest-search">Search</label>
+          <input id="rest-search" type="search" class="form-control" placeholder="Name, cuisine, locality...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rest-cuisine">Cuisine</label>
+          <select id="rest-cuisine" class="form-control">
+            <option value="">All Cuisines</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rest-rating">Minimum Rating</label>
+          <select id="rest-rating" class="form-control">
+            <option value="0">Any Rating</option>
+            <option value="4.5">4.5 &amp; above</option>
+            <option value="4.0">4.0 &amp; above</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rest-price">Price Indicator</label>
+          <select id="rest-price" class="form-control">
+            <option value="0">Any Price</option>
+            <option value="1">Budget (Rs)</option>
+            <option value="2">Mid-range (Rs Rs)</option>
+            <option value="3">Premium (Rs Rs Rs)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rest-diet">Dietary Option</label>
+          <select id="rest-diet" class="form-control">
+            <option value="">All Options</option>
+            <option value="veg">Vegetarian</option>
+            <option value="non_veg">Non-Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="egg">Eggetarian</option>
+          </select>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.875rem;">
+          <input id="rest-open-only" type="checkbox">
+          <span>Open restaurants only</span>
+        </label>
+      </aside>
+
+      <div>
+        <div id="rest-results-count" class="text-muted" style="margin-bottom:12px; font-size:0.875rem;"></div>
+        <div class="grid-cards" id="rest-listing-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));"></div>
+        <div id="rest-empty-state" hidden>
+          {{ empty_state(
+            "No matching restaurants",
+            "No sample restaurants matched your search or filter selection. Try clearing filters.",
+            icon="bi-search",
+            action_label="",
+            action_href=""
+          ) }}
+          <div style="text-align:center; margin-top:-24px; margin-bottom:24px;">
+            <button type="button" class="btn btn-primary" id="rest-empty-reset">Clear All Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+{% endblock %}

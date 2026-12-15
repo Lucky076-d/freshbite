@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="FreshBite logo">
+  <rect width="40" height="40" rx="10" fill="#F97316"/>
+  <path d="M12 23c0-4.4 3.6-8 8-8s8 3.6 8 8H12z" fill="#1F2937"/>
+  <rect x="10" y="25" width="20" height="3" rx="1.5" fill="#FFF7ED"/>
+  <circle cx="20" cy="12" r="2.2" fill="#1F2937"/>
+</svg>

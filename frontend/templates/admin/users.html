@@ -1,0 +1,16 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+    <h2 style="font-size:1.15rem; margin:0;">Customer Accounts (Sample data)</h2>
+    <input id="adm-user-search" type="search" class="form-control" style="max-width:260px;" placeholder="Search customer or locality...">
+  </div>
+  {{ data_table(["ID", "Name", "Haldwani Locality", "Orders", "Status", "Action"], "adm-users-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

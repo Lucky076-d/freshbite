@@ -1,0 +1,26 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<div class="two-col-layout">
+  <article class="card card-body">
+    <h2 style="font-size:1.15rem; margin-bottom:12px;">Reports Export (Demo)</h2>
+    <p class="text-muted" style="font-size:0.875rem;">
+      Generate a sample summary notification for Haldwani operations. Real CSV/PDF database reports arrive in later phases.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btn btn-primary" id="adm-export-orders">Download Sample Orders Summary (Demo)</button>
+      <button type="button" class="btn btn-outline" id="adm-export-revenue">Download Sample Commission Summary (Demo)</button>
+    </div>
+  </article>
+
+  <article class="card card-body">
+    <h2 style="font-size:1.15rem; margin-bottom:12px;">Configured Cities &amp; Delivery Areas (Sample data)</h2>
+    {{ data_table(["City", "Locality", "PIN Code", "Delivery Fee", "Est. ETA"], "adm-areas-body") }}
+  </article>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

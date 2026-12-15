@@ -1,0 +1,22 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+    <h2 style="font-size:1.15rem; margin:0;">Platform Orders (Sample data)</h2>
+    <select id="adm-order-filter" class="form-control" style="width:auto;">
+      <option value="all">All Statuses</option>
+      <option value="placed">placed</option>
+      <option value="preparing">preparing</option>
+      <option value="delivered">delivered</option>
+      <option value="cancelled">cancelled</option>
+    </select>
+  </div>
+  {{ data_table(["Order", "Customer", "Restaurant", "Locality", "Total", "Status", "Override (Demo)"], "adm-orders-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

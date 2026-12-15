@@ -1,0 +1,39 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import empty_state %}
+
+{% block content %}
+<section class="section" data-restaurant-id="{{ restaurant_id }}">
+  <div class="container">
+    <div style="margin-bottom:16px;">
+      <a href="/restaurants" class="btn btn-ghost btn-sm">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Restaurants
+      </a>
+    </div>
+
+    <div class="card" id="rest-detail-header" style="overflow:hidden; margin-bottom:24px;"></div>
+
+    <div class="card card-body" style="margin-bottom:24px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div class="mood-chips" id="rest-menu-categories" style="margin-bottom:0;"></div>
+        <div style="min-width:240px; flex:1; max-width:340px;">
+          <input id="rest-menu-search" type="search" class="form-control" placeholder="Search within menu...">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-cards" id="rest-menu-grid"></div>
+    <div id="rest-menu-empty" hidden>
+      {{ empty_state("No dishes found", "No menu items match your search in this kitchen.", icon="bi-egg-fried") }}
+    </div>
+
+    <div class="card card-body" style="margin-top:32px;">
+      <h2 style="font-size:1.25rem; margin-bottom:12px;">Customer Reviews (Sample data)</h2>
+      <div class="grid-cards" id="rest-detail-reviews"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import dashboard_card, chart_card, data_table %}
+
+{% block content %}
+<div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+  {{ dashboard_card("Total Users (Sample)", "1,420", "Registered customers", "bi-people", id="adm-kpi-users") }}
+  {{ dashboard_card("Restaurants (Sample)", "28", "Haldwani kitchens", "bi-shop", id="adm-kpi-rests") }}
+  {{ dashboard_card("Delivery Partners", "46", "Sample fleet", "bi-bicycle", id="adm-kpi-partners") }}
+  {{ dashboard_card("Total Orders (Sample)", "3,890", "All-time demo", "bi-bag-check", id="adm-kpi-orders") }}
+  {{ dashboard_card("Platform Revenue", "Rs 9,48,500", "Sample GMV", "bi-currency-rupee", id="adm-kpi-revenue") }}
+</div>
+
+<div class="charts-grid">
+  {{ chart_card("Weekly Revenue Analytics (Rs)", "adm-revenue-chart", "Sample platform revenue across 7 days") }}
+  {{ chart_card("High-Demand Areas in Haldwani", "adm-area-chart", "Sample order volume by Haldwani locality") }}
+</div>
+
+<section class="card card-body">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <h2 style="font-size:1.1rem; margin:0;">Popular Dishes Across Platform (Sample data)</h2>
+    <a href="/admin/analytics" class="btn btn-outline btn-sm">Full Analytics</a>
+  </div>
+  {{ data_table(["Dish", "Kitchen", "Diet", "Price", "Spice Tag"], "adm-popular-dishes-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

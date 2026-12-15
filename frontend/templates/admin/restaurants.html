@@ -1,0 +1,13 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Restaurant Approvals &amp; Commission (Sample data)</h2>
+  {{ data_table(["Kitchen", "Cuisine", "Locality", "Rating", "Commission %", "Approval Status", "Action"], "adm-restaurants-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

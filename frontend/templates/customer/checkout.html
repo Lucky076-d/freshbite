@@ -1,0 +1,111 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import form_field %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Checkout (Demo)</h1>
+        <p class="section-subtitle">Select or add a Haldwani delivery address — no real payment or order is sent</p>
+      </div>
+      <a href="/cart" class="btn btn-outline btn-sm">Back to Cart</a>
+    </div>
+
+    <div class="two-col-layout checkout-grid">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <article class="card card-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <h2 style="font-size:1.15rem; margin:0;">1. Saved Delivery Addresses (Sample data)</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="checkout-toggle-addr-form">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i> Add New Address
+            </button>
+          </div>
+
+          <div id="checkout-address-list" style="display:grid; gap:12px;"></div>
+
+          <form id="checkout-new-address-form" novalidate hidden style="margin-top:16px; padding-top:16px; border-top:1px solid var(--color-border);">
+            <h3 style="font-size:1rem; margin-bottom:12px;">Add Delivery Address</h3>
+            <div style="display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+              {{ form_field("addr-label", "label", "Address Label", placeholder="Home / Work", value="Home", required=True) }}
+              {{ form_field("addr-house", "house", "House / Building", placeholder="Flat / House no., Building", required=True) }}
+              {{ form_field("addr-street", "street", "Street / Lane", placeholder="Street or road name", required=True) }}
+              <div class="form-group">
+                <label class="form-label" for="addr-locality">Locality (Sample) <span class="text-primary">*</span></label>
+                <select id="addr-locality" name="locality" class="form-control" required></select>
+                <div class="form-error" id="addr-locality-error" role="alert">
+                  <i class="bi bi-exclamation-circle" aria-hidden="true"></i><span></span>
+                </div>
+              </div>
+              {{ form_field("addr-landmark", "landmark", "Landmark", placeholder="Nearby crossing or park") }}
+              {{ form_field("addr-pincode", "pincode", "PIN Code (6 digits)", placeholder="263139", value="263139", required=True) }}
+              <div class="form-group">
+                <label class="form-label" for="addr-city">City <span class="text-primary">*</span></label>
+                <select id="addr-city" name="city" class="form-control" required></select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn btn-outline" id="checkout-cancel-addr">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Address</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">2. Delivery Instructions</h2>
+          <textarea
+            id="checkout-instructions"
+            class="form-control"
+            rows="2"
+            placeholder="Gate code, call on arrival, leave at reception..."
+          ></textarea>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">3. Payment Method (Demo Only)</h2>
+          <p class="text-muted" style="font-size:0.85rem;">
+            No real payment gateway is connected in Phase 1. Choose a demo option below:
+          </p>
+          <div style="display:grid; gap:12px;">
+            <label class="address-card is-selected" data-pay-option>
+              <input type="radio" name="payment_method" value="Cash on Delivery (Demo)" checked>
+              <strong style="margin-left:8px;">Cash on Delivery (Demo)</strong>
+              <div class="text-muted" style="font-size:0.8125rem; margin-top:4px;">Pay at doorstep on sample delivery.</div>
+            </label>
+            <label class="address-card" data-pay-option>
+              <input type="radio" name="payment_method" value="Demo Online Payment">
+              <strong style="margin-left:8px;">Demo Online Payment (Mock UPI / Card UI)</strong>
+              <div class="text-muted" style="font-size:0.8125rem; margin-top:4px;">Simulates instant confirmation without collecting card/UPI secrets.</div>
+            </label>
+          </div>
+        </article>
+      </div>
+
+      <aside class="card card-body">
+        <h2 style="font-size:1.15rem; margin-bottom:12px;">Order Summary</h2>
+        <div id="checkout-items-summary" style="margin-bottom:16px;"></div>
+        <div style="border-top:1px solid var(--color-border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Subtotal</span><strong id="co-subtotal">Rs 0.00</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Discount</span><strong class="text-success" id="co-discount">- Rs 0.00</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Taxes (5% demo)</span><strong id="co-tax">Rs 0.00</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span class="text-muted">Delivery</span><strong id="co-delivery">Rs 0.00</strong></div>
+          <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-border); padding-top:10px; font-size:1.1rem;">
+            <strong>Payable (Demo)</strong>
+            <strong id="co-total">Rs 0.00</strong>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" id="checkout-place-order" style="margin-top:20px;">
+          Place Demo Order
+        </button>
+        <p class="text-muted" style="font-size:0.75rem; text-align:center; margin:10px 0 0;">
+          Creates a local browser demo order and opens the tracking preview.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer_orders.js') }}"></script>
+{% endblock %}

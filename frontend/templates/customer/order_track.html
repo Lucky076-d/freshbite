@@ -1,0 +1,59 @@
+{% extends "shared/base_customer.html" %}
+
+{% block content %}
+<section class="section" data-order-id="{{ order_id }}">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-primary" style="margin-bottom:8px;">Demo tracking, not live GPS</span>
+        <h1 class="section-title">Order #<span id="track-order-id">{{ order_id }}</span> Tracking</h1>
+        <p class="section-subtitle" id="track-order-subtitle">Demonstration tracking view using sample status data</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="track-advance-demo">Advance Demo Status</button>
+        <a href="/profile" class="btn btn-outline btn-sm">Order History</a>
+      </div>
+    </div>
+
+    <div class="two-col-layout checkout-grid">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <article class="card card-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <h2 style="font-size:1.15rem; margin:0;">Preparation &amp; Delivery Status</h2>
+            <span class="badge badge-success" id="track-eta-badge">Estimated ~22 min</span>
+          </div>
+          <div class="timeline" id="track-timeline"></div>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">Route &amp; Map Placeholder (Phase 6)</h2>
+          <div class="map-placeholder">
+            <i class="bi bi-map text-primary" style="font-size:2rem;" aria-hidden="true"></i>
+            <strong style="color:var(--color-charcoal);">Demo tracking, not live GPS</strong>
+            <p class="text-muted" style="margin:0; max-width:46ch; font-size:0.875rem;">
+              OpenStreetMap + Leaflet map view and A* estimated road route will be integrated here in Phase 6.
+            </p>
+            <div class="badge badge-outline" id="track-route-summary">Haldwani locality corridor (Sample data)</div>
+          </div>
+        </article>
+      </div>
+
+      <aside style="display:flex; flex-direction:column; gap:20px;">
+        <article class="card card-body" id="track-order-summary"></article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.1rem; margin-bottom:12px;">Delivery Partner (Sample)</h2>
+          <div id="track-partner-info"></div>
+          <button type="button" class="btn btn-outline btn-block" id="track-contact-partner" style="margin-top:12px;">
+            <i class="bi bi-chat-dots" aria-hidden="true"></i> Contact Delivery Partner (Demo)
+          </button>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer_orders.js') }}"></script>
+{% endblock %}

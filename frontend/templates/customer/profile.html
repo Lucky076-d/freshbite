@@ -1,0 +1,99 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import form_field %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Customer Profile (Demo)</h1>
+        <p class="section-subtitle">Manage personal info, saved Haldwani addresses, orders, favourites, coupons, and reviews</p>
+      </div>
+    </div>
+
+    <div class="two-col-layout">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">Personal Information</h2>
+          <form id="profile-edit-form" novalidate>
+            {{ form_field("prof-name", "full_name", "Full Name", required=True) }}
+            {{ form_field("prof-email", "email", "Email Address", type="email", required=True) }}
+            {{ form_field("prof-phone", "phone", "Mobile Number (10 digits)", type="tel", required=True) }}
+            <div class="form-group">
+              <label class="form-label" for="prof-diet">Dietary Preference</label>
+              <select id="prof-diet" class="form-control">
+                <option value="any">Any</option>
+                <option value="veg">Vegetarian</option>
+                <option value="non_veg">Non-Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="egg">Eggetarian</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Profile (Demo)</button>
+          </form>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">Available Coupons (Demo)</h2>
+          <div id="profile-coupons-list" style="display:grid; gap:10px;"></div>
+        </article>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <article class="card card-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:1.15rem; margin:0;">Saved Delivery Addresses (Sample data)</h2>
+            <a href="/checkout" class="btn btn-outline btn-sm">Add in Checkout</a>
+          </div>
+          <div id="profile-addresses-list" style="display:grid; gap:12px;"></div>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">Order History (Sample &amp; Demo)</h2>
+          <div id="profile-orders-list" style="display:grid; gap:12px;"></div>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">Favourite Kitchens &amp; Dishes</h2>
+          <div id="profile-favourites-list" style="display:grid; gap:10px;"></div>
+        </article>
+
+        <article class="card card-body">
+          <h2 style="font-size:1.15rem; margin-bottom:12px;">Reviews &amp; Feedback (Demo)</h2>
+          <form id="profile-review-form" novalidate style="margin-bottom:16px;">
+            <div style="display:grid; gap:12px; grid-template-columns: 1fr 140px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="rev-restaurant">Restaurant</label>
+                <select id="rev-restaurant" class="form-control"></select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="rev-rating">Rating</label>
+                <select id="rev-rating" class="form-control">
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:12px;">
+              <label class="form-label" for="rev-comment">Your Review</label>
+              <textarea id="rev-comment" class="form-control" rows="2" placeholder="Share sample feedback..." required></textarea>
+              <div class="form-error" id="rev-comment-error" role="alert">
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i><span></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Post Demo Review</button>
+          </form>
+          <div id="profile-reviews-list" style="display:grid; gap:10px;"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer_orders.js') }}"></script>
+{% endblock %}

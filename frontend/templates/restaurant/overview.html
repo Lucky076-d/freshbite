@@ -1,0 +1,28 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import dashboard_card, chart_card, data_table %}
+
+{% block content %}
+<div class="kpi-grid">
+  {{ dashboard_card("Total Orders (Sample)", "412", "This month", "bi-bag-check", id="rest-kpi-orders") }}
+  {{ dashboard_card("Revenue (Sample)", "Rs 1,24,600", "Gross sample sales", "bi-currency-rupee", id="rest-kpi-revenue") }}
+  {{ dashboard_card("Pending Orders", "2", "Awaiting action", "bi-hourglass-split", id="rest-kpi-pending") }}
+  {{ dashboard_card("Popular Dish", "Deluxe Veg Thali", "98 sample orders", "bi-award", id="rest-kpi-popular") }}
+</div>
+
+<div class="charts-grid">
+  {{ chart_card("Weekly Orders Volume", "rest-orders-chart", "Sample kitchen orders over 7 days") }}
+  {{ chart_card("Weekly Revenue (Rs)", "rest-revenue-chart", "Sample kitchen revenue over 7 days") }}
+</div>
+
+<section class="card card-body">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+    <h2 style="font-size:1.1rem; margin:0;">Recent Orders (Sample data)</h2>
+    <a href="/restaurant/orders" class="btn btn-primary btn-sm">Manage Incoming Orders</a>
+  </div>
+  {{ data_table(["Order", "Customer", "Items", "Total", "Status"], "rest-recent-orders-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/restaurant_dashboard.js') }}"></script>
+{% endblock %}

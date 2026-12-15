@@ -1,0 +1,13 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Delivery History (Sample data)</h2>
+  {{ data_table(["Order", "Pickup Kitchen", "Drop-off Locality", "Distance", "Earning", "Status"], "del-history-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/delivery_dashboard.js') }}"></script>
+{% endblock %}

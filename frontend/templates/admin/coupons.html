@@ -1,0 +1,25 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import form_field, data_table %}
+
+{% block content %}
+<div class="two-col-layout">
+  <article class="card card-body">
+    <h2 style="font-size:1.15rem; margin-bottom:12px;">Create Demo Coupon</h2>
+    <form id="adm-coupon-form" novalidate>
+      {{ form_field("cpn-code", "code", "Coupon Code", placeholder="e.g., HALDWANI20", required=True) }}
+      {{ form_field("cpn-title", "title", "Offer Title", placeholder="e.g., 20% off up to Rs 100", required=True) }}
+      {{ form_field("cpn-min", "min_order", "Minimum Order (Rs)", type="number", value="199", required=True) }}
+      <button type="submit" class="btn btn-primary btn-block">Add Coupon (Demo)</button>
+    </form>
+  </article>
+
+  <article class="card card-body">
+    <h2 style="font-size:1.15rem; margin-bottom:12px;">Active Coupons &amp; Offers (Sample data)</h2>
+    {{ data_table(["Code", "Description", "Min Order", "Action"], "adm-coupons-body") }}
+  </article>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body" style="margin-bottom:24px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
+    <div>
+      <h2 style="font-size:1.15rem; margin:0;">Incoming Orders (Action Required)</h2>
+      <p class="text-muted" style="margin:2px 0 0; font-size:0.85rem;">
+        Accept/reject newly placed orders and advance preparation states (placed -> accepted -> preparing -> ready).
+      </p>
+    </div>
+    <span class="badge badge-primary" id="rest-pending-badge">Pending: 0</span>
+  </div>
+  <div id="rest-incoming-cards" style="display:grid; gap:12px;"></div>
+</section>
+
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">All Kitchen Orders (Sample)</h2>
+  {{ data_table(["Order ID", "Customer", "Locality", "Items", "Total", "Status", "Update Status"], "rest-orders-table-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/restaurant_dashboard.js') }}"></script>
+{% endblock %}

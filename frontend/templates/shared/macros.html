@@ -1,0 +1,120 @@
+{# Reusable Jinja macros for FreshBite UI components #}
+
+{% macro btn(label, variant='primary', size='', icon='', href='', type='button', attrs='') %}
+  {% set cls = 'btn btn-' ~ variant ~ (' btn-' ~ size if size else '') %}
+  {% if href %}
+    <a href="{{ href }}" class="{{ cls }}" {{ attrs|safe }}>
+      {% if icon %}<i class="bi {{ icon }}" aria-hidden="true"></i>{% endif %}
+      <span>{{ label }}</span>
+    </a>
+  {% else %}
+    <button type="{{ type }}" class="{{ cls }}" {{ attrs|safe }}>
+      {% if icon %}<i class="bi {{ icon }}" aria-hidden="true"></i>{% endif %}
+      <span>{{ label }}</span>
+    </button>
+  {% endif %}
+{% endmacro %}
+
+{% macro form_field(id, name, label, type='text', value='', placeholder='', required=False, hint='', pattern='') %}
+  <div class="form-group">
+    <label class="form-label" for="{{ id }}">
+      {{ label }}{% if required %} <span class="text-primary">*</span>{% endif %}
+    </label>
+    <input
+      id="{{ id }}"
+      name="{{ name }}"
+      type="{{ type }}"
+      class="form-control"
+      value="{{ value }}"
+      placeholder="{{ placeholder }}"
+      {% if required %}required{% endif %}
+      {% if pattern %}pattern="{{ pattern }}"{% endif %}
+    >
+    {% if hint %}<small class="form-hint">{{ hint }}</small>{% endif %}
+    <div class="form-error" id="{{ id }}-error" role="alert">
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+      <span></span>
+    </div>
+  </div>
+{% endmacro %}
+
+{% macro search_bar(id, placeholder='Search dishes, cuisines, or Haldwani localities...', btn_label='Search', value='') %}
+  <form class="search-bar" id="{{ id }}-form" role="search">
+    <i class="bi bi-search text-muted" aria-hidden="true" style="margin-left: 6px;"></i>
+    <input
+      id="{{ id }}"
+      type="search"
+      value="{{ value }}"
+      placeholder="{{ placeholder }}"
+      aria-label="{{ placeholder }}"
+    >
+    <button type="submit" class="btn btn-primary btn-sm">{{ btn_label }}</button>
+  </form>
+{% endmacro %}
+
+{% macro dashboard_card(title, value, subtitle='', icon='bi-bar-chart', id='') %}
+  <article class="kpi-card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+      <div>
+        <div class="text-muted" style="font-size:0.8125rem; font-weight:600;">{{ title }}</div>
+        <div class="kpi-value" {% if id %}id="{{ id }}"{% endif %}>{{ value }}</div>
+        {% if subtitle %}<div class="text-muted" style="font-size:0.8125rem;">{{ subtitle }}</div>{% endif %}
+      </div>
+      <span class="cuisine-icon" aria-hidden="true"><i class="bi {{ icon }}"></i></span>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro data_table(headers, body_id) %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          {% for h in headers %}
+            <th scope="col">{{ h }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody id="{{ body_id }}"></tbody>
+    </table>
+  </div>
+{% endmacro %}
+
+{% macro chart_card(title, canvas_id, subtitle='') %}
+  <article class="card">
+    <div class="card-body">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0; font-size:1.05rem;">{{ title }}</h3>
+          {% if subtitle %}<p class="text-muted" style="margin:0; font-size:0.8125rem;">{{ subtitle }}</p>{% endif %}
+        </div>
+        <span class="badge">Sample data</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="{{ canvas_id }}"></canvas>
+      </div>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro empty_state(title, message, icon='bi-inbox', action_label='', action_href='', id='') %}
+  <div class="empty-state" {% if id %}id="{{ id }}"{% endif %}>
+    <div class="empty-state-icon"><i class="bi {{ icon }}" aria-hidden="true"></i></div>
+    <h3>{{ title }}</h3>
+    <p class="text-muted" style="max-width:46ch; margin-inline:auto;">{{ message }}</p>
+    {% if action_label %}
+      <a href="{{ action_href or '#' }}" class="btn btn-primary">{{ action_label }}</a>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro loading_state(rows=3) %}
+  <div class="loading-state" aria-hidden="true">
+    {% for _ in range(rows) %}
+      <div class="card card-body">
+        <div class="skeleton-line" style="width:65%; margin-bottom:10px;"></div>
+        <div class="skeleton-line" style="width:40%;"></div>
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}

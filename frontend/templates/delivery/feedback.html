@@ -1,0 +1,15 @@
+{% extends "shared/base_dashboard.html" %}
+
+{% block content %}
+<section class="card card-body">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+    <h2 style="font-size:1.15rem; margin:0;">Ratings &amp; Customer Feedback (Sample data)</h2>
+    <span class="badge badge-success">4.8 Avg Rating</span>
+  </div>
+  <div id="del-feedback-list" style="display:grid; gap:12px;"></div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/delivery_dashboard.js') }}"></script>
+{% endblock %}

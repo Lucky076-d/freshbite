@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Wood-fired paneer flatbread illustration">
+  <rect width="640" height="400" fill="#FFF7ED"/>
+  <circle cx="320" cy="200" r="145" fill="#1F2937" opacity="0.08"/>
+  <circle cx="320" cy="194" r="134" fill="#F97316"/>
+  <circle cx="320" cy="194" r="116" fill="#FFF7ED"/>
+  <circle cx="320" cy="194" r="102" fill="#F97316" opacity="0.25"/>
+  <rect x="262" y="138" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="336" y="144" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="296" y="206" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="352" y="208" width="26" height="26" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <circle cx="268" cy="212" r="12" fill="#16A34A"/>
+  <circle cx="318" cy="144" r="10" fill="#16A34A"/>
+  <circle cx="372" cy="182" r="10" fill="#16A34A"/>
+  <circle cx="290" cy="182" r="8" fill="#1F2937"/>
+  <circle cx="338" cy="242" r="8" fill="#1F2937"/>
+  <line x1="320" y1="60" x2="320" y2="328" stroke="#1F2937" stroke-opacity="0.16" stroke-width="2"/>
+  <line x1="186" y1="194" x2="454" y2="194" stroke="#1F2937" stroke-opacity="0.16" stroke-width="2"/>
+</svg>

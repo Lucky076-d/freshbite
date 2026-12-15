@@ -1,0 +1,193 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import search_bar %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge badge-primary" style="margin-bottom: 12px;">
+        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+        <span>Delivering across Haldwani, Uttarakhand (Sample data)</span>
+      </span>
+      <h1 class="hero-title">Fresh mountain-town flavours delivered to your doorstep</h1>
+      <p class="hero-lead">
+        Explore trusted kitchens across Nainital Road, Tikonia, Mukhani, and Heera Nagar.
+        Choose your mood, check transparent nutrition &amp; allergen tags, and apply instant demo offers.
+      </p>
+
+      <div class="hero-search-form">
+        {{ search_bar("home-search", "Search dishes, cuisines, or Haldwani localities...", "Find Food") }}
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <a href="/restaurants" class="btn btn-primary btn-lg">
+          <i class="bi bi-shop" aria-hidden="true"></i>
+          <span>Explore Restaurants</span>
+        </a>
+        <a href="/ai" class="btn btn-outline btn-lg">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+          <span>Try AI Previews (Demo)</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">8 Localities</div>
+          <div class="text-muted" style="font-size:0.8125rem;">Configured in Haldwani</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">20–30 min</div>
+          <div class="text-muted" style="font-size:0.8125rem;">Estimated sample delivery</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">100% Transparent</div>
+          <div class="text-muted" style="font-size:0.8125rem;">Allergen &amp; fee breakdown</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img
+        src="{{ url_for('static', filename='images/hero-feast.jpg') }}"
+        alt="Freshly prepared Indian and Himalayan dishes served warm"
+      >
+      <div class="hero-floating-card">
+        <div>
+          <strong style="display:block; color:var(--color-charcoal);">Use code WELCOME50</strong>
+          <span class="text-muted" style="font-size:0.8125rem;">Flat Rs 50 off on sample orders Rs 199+</span>
+        </div>
+        <span class="badge badge-success">Demo Offer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section surface-white">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Popular Cuisines</h2>
+        <p class="section-subtitle">Browse fictional sample kitchens across Haldwani</p>
+      </div>
+      <a href="/restaurants" class="btn btn-outline btn-sm">View all restaurants</a>
+    </div>
+    <div class="grid-cuisines" id="home-cuisines-grid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Restaurants</h2>
+        <p class="section-subtitle">Sample local favourites across Haldwani localities</p>
+      </div>
+      <a href="/restaurants" class="btn btn-outline btn-sm">See all kitchens</a>
+    </div>
+    <div class="grid-cards" id="home-restaurants-grid"></div>
+  </div>
+</section>
+
+<section class="section surface-white">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Popular Dishes Right Now</h2>
+        <p class="section-subtitle">Click any dish for full ingredients, nutrition, and customizations</p>
+      </div>
+      <a href="/cart" class="btn btn-outline btn-sm">Go to Cart</a>
+    </div>
+    <div class="grid-cards" id="home-foods-grid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Special Offers &amp; Demo Coupons</h2>
+        <p class="section-subtitle">Test transparent coupon math directly in your cart</p>
+      </div>
+      <a href="/cart" class="btn btn-primary btn-sm">Apply in Cart</a>
+    </div>
+    <div class="grid-offers" id="home-offers-grid"></div>
+  </div>
+</section>
+
+<section class="section surface-white">
+  <div class="container split-preview-grid">
+    <article class="card card-body">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:1.25rem;">Mood-Based Recommendation Preview</h2>
+        <span class="badge">Demo, not real AI</span>
+      </div>
+      <p class="text-muted" style="font-size:0.875rem;">
+        Select how you feel manually—FreshBite never infers your mood automatically.
+      </p>
+      <div class="mood-chips" id="home-mood-chips"></div>
+      <div id="home-mood-results"></div>
+      <div style="margin-top:16px;">
+        <a href="/ai" class="btn btn-outline btn-sm">Open all 7 AI Previews</a>
+      </div>
+    </article>
+
+    <article class="card card-body">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:1.25rem;">Personalized Picks Preview</h2>
+        <span class="badge">Sample data</span>
+      </div>
+      <p class="text-muted" style="font-size:0.875rem;">
+        Preview of how dietary preferences and past sample orders shape dish suggestions.
+      </p>
+      <div id="home-personalized-results"></div>
+      <div style="margin-top:16px;">
+        <a href="/profile" class="btn btn-outline btn-sm">Manage Preferences in Profile</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">How FreshBite Works</h2>
+        <p class="section-subtitle">Built for transparent ordering, kitchens, and local delivery partners</p>
+      </div>
+    </div>
+    <div class="grid-steps">
+      <article class="card card-body">
+        <div class="cuisine-icon" style="margin-bottom:12px;"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
+        <h3>1. Choose Haldwani Locality</h3>
+        <p class="text-muted" style="margin:0;">Pick your delivery area from configurable city &amp; PIN-code coverage.</p>
+      </article>
+      <article class="card card-body">
+        <div class="cuisine-icon" style="margin-bottom:12px;"><i class="bi bi-bag-check" aria-hidden="true"></i></div>
+        <h3>2. Customize &amp; Review</h3>
+        <p class="text-muted" style="margin:0;">Inspect diet tags, spice level, and allergen labels before adding to your single-restaurant cart.</p>
+      </article>
+      <article class="card card-body">
+        <div class="cuisine-icon" style="margin-bottom:12px;"><i class="bi bi-bicycle" aria-hidden="true"></i></div>
+        <h3>3. Track &amp; Enjoy</h3>
+        <p class="text-muted" style="margin:0;">Follow preparation and delivery milestones clearly from kitchen acceptance to doorstep handover.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section surface-white">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Customer Reviews (Sample)</h2>
+        <p class="section-subtitle">Feedback from fictional Haldwani diners</p>
+      </div>
+    </div>
+    <div class="grid-cards" id="home-reviews-grid"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+{% endblock %}

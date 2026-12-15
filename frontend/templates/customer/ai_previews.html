@@ -1,0 +1,130 @@
+{% extends "shared/base_customer.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-primary" style="margin-bottom:8px;">Demo, not real AI</span>
+        <h1 class="section-title">AI Feature UI Previews</h1>
+        <p class="section-subtitle">
+          Interactive frontend previews using prepared sample data. Real ML/AI algorithms are scheduled for Phase 5.
+        </p>
+      </div>
+    </div>
+
+    <div class="split-preview-grid">
+      <!-- 1. Mood-Based Recommendation -->
+      <article class="card card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.15rem; margin:0;">1. Mood-Based Recommendations</h2>
+          <span class="badge">Demo, not real AI</span>
+        </div>
+        <p class="text-muted" style="font-size:0.875rem;">
+          Customer selects mood manually (never inferred automatically).
+        </p>
+        <div class="mood-chips" id="ai-mood-chips"></div>
+        <div id="ai-mood-output"></div>
+      </article>
+
+      <!-- 2. Personalized Recommendations -->
+      <article class="card card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.15rem; margin:0;">2. Personalized Recommendations</h2>
+          <span class="badge">Demo, not real AI</span>
+        </div>
+        <p class="text-muted" style="font-size:0.875rem;">
+          Switch sample preference profiles to preview curated menu matches.
+        </p>
+        <div class="form-group">
+          <select id="ai-personalized-select" class="form-control"></select>
+        </div>
+        <div id="ai-personalized-output"></div>
+      </article>
+
+      <!-- 3. AI Food Assistant Chatbot -->
+      <article class="card card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.15rem; margin:0;">3. AI Food Assistant Chatbot</h2>
+          <span class="badge">Demo, not real AI</span>
+        </div>
+        <div id="ai-chat-log" style="background:var(--color-cream); border:1px solid var(--color-border); border-radius:8px; padding:12px; min-height:140px; max-height:220px; overflow-y:auto; margin-bottom:12px; display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+          <button type="button" class="badge" data-chat-prompt="budget" style="cursor:pointer;">Under Rs 200?</button>
+          <button type="button" class="badge" data-chat-prompt="haldwani" style="cursor:pointer;">Haldwani areas?</button>
+          <button type="button" class="badge" data-chat-prompt="coupon" style="cursor:pointer;">Coupons?</button>
+          <button type="button" class="badge" data-chat-prompt="veg" style="cursor:pointer;">Veg picks?</button>
+        </div>
+        <form id="ai-chat-form" style="display:flex; gap:8px;">
+          <input id="ai-chat-input" type="text" class="form-control" placeholder="Ask about budget, Haldwani, coupon, or veg...">
+          <button type="submit" class="btn btn-primary">Ask</button>
+        </form>
+      </article>
+
+      <!-- 4. Smart Budget Meal Planner -->
+      <article class="card card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.15rem; margin:0;">4. Smart Budget Meal Planner</h2>
+          <span class="badge">Demo, not real AI</span>
+        </div>
+        <p class="text-muted" style="font-size:0.875rem;">
+          Pick a target budget (Rs) to preview dishes that fit within it.
+        </p>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
+          <input id="ai-budget-input" type="number" class="form-control" min="100" max="1000" value="300">
+          <button type="button" class="btn btn-primary" id="ai-budget-run">Plan Meal</button>
+        </div>
+        <div id="ai-budget-output"></div>
+      </article>
+
+      <!-- 5. Nutrition Analyzer -->
+      <article class="card card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.15rem; margin:0;">5. Nutrition Analyzer</h2>
+          <span class="badge">Demo, not real AI</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ai-nutrition-select">Select Sample Dish</label>
+          <select id="ai-nutrition-select" class="form-control"></select>
+        </div>
+        <div id="ai-nutrition-output"></div>
+      </article>
+
+      <!-- 6. Smart Deal Finder -->
+      <article class="card card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="font-size:1.15rem; margin:0;">6. Smart Deal Finder</h2>
+          <span class="badge">Demo, not real AI</span>
+        </div>
+        <p class="text-muted" style="font-size:0.875rem;">
+          Compare demo coupons (<code>FRESH10</code> vs <code>WELCOME50</code>) for a sample subtotal.
+        </p>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input id="ai-deal-subtotal" type="number" class="form-control" min="50" value="400">
+          <button type="button" class="btn btn-primary" id="ai-deal-check">Find Best Deal</button>
+        </div>
+        <div id="ai-deal-output"></div>
+      </article>
+    </div>
+
+    <!-- 7. Voice-Based Food Search Preview -->
+    <article class="card card-body" style="margin-top:24px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:1.15rem; margin:0;">7. Voice-Based Food Search Preview</h2>
+          <p class="text-muted" style="margin:4px 0 0; font-size:0.875rem;">
+            Demo preview: does not record microphone audio. Select a sample spoken query to preview matches.
+          </p>
+        </div>
+        <span class="badge">Demo, not real AI</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" id="ai-voice-samples"></div>
+      <div id="ai-voice-output"></div>
+    </article>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+{% endblock %}

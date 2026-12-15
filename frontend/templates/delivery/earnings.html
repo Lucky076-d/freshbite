@@ -1,0 +1,17 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import dashboard_card, chart_card %}
+
+{% block content %}
+<div class="kpi-grid">
+  {{ dashboard_card("Today's Earnings", "Rs 245", "Sample payout", "bi-cash-stack") }}
+  {{ dashboard_card("This Week", "Rs 2,840", "Sample payout", "bi-calendar-week") }}
+  {{ dashboard_card("Completed Trips", "48", "This week (Sample)", "bi-check2-circle") }}
+  {{ dashboard_card("Avg per Delivery", "Rs 59", "Sample estimate", "bi-graph-up") }}
+</div>
+
+{{ chart_card("Weekly Partner Earnings (Rs)", "del-earnings-chart", "Sample payout trend across 7 days") }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/delivery_dashboard.js') }}"></script>
+{% endblock %}

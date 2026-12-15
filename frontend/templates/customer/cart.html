@@ -1,0 +1,92 @@
+{% extends "shared/base_customer.html" %}
+{% from "shared/macros.html" import empty_state %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Your Cart</h1>
+        <p class="section-subtitle" id="cart-restaurant-label">Review items, adjust quantities, and test demo coupons</p>
+      </div>
+      <a href="/restaurants" class="btn btn-outline btn-sm">Continue Shopping</a>
+    </div>
+
+    <div id="cart-empty-state" hidden>
+      {{ empty_state(
+        "Your cart is empty",
+        "Add dishes from any fictional Haldwani kitchen to test subtotal, coupon, tax, and delivery math.",
+        icon="bi-bag",
+        action_label="Browse Restaurants",
+        action_href="/restaurants"
+      ) }}
+    </div>
+
+    <div class="two-col-layout checkout-grid" id="cart-content-grid" hidden>
+      <div class="card card-body">
+        <div id="cart-items-list"></div>
+
+        <div class="form-group" style="margin-top:20px; margin-bottom:0;">
+          <label class="form-label" for="cart-instructions">Special Kitchen Instructions (Optional)</label>
+          <textarea
+            id="cart-instructions"
+            class="form-control"
+            rows="2"
+            placeholder="e.g., Less spicy, no onions, ring bell on arrival..."
+          ></textarea>
+        </div>
+      </div>
+
+      <aside class="card card-body">
+        <h2 style="font-size:1.15rem; margin-bottom:12px;">Bill Summary (Demo)</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="cart-coupon-input">Apply Demo Coupon</label>
+          <div style="display:flex; gap:8px;">
+            <input id="cart-coupon-input" type="text" class="form-control" placeholder="FRESH10 or WELCOME50">
+            <button type="button" class="btn btn-secondary" id="cart-apply-coupon">Apply</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <button type="button" class="badge" data-quick-coupon="FRESH10" style="cursor:pointer;">FRESH10 (10% off Rs 299+)</button>
+            <button type="button" class="badge" data-quick-coupon="WELCOME50" style="cursor:pointer;">WELCOME50 (Rs 50 off Rs 199+)</button>
+            <button type="button" class="badge badge-outline" id="cart-clear-coupon" style="cursor:pointer;">Clear</button>
+          </div>
+          <div id="cart-coupon-feedback" class="form-hint" style="margin-top:6px;"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--color-border); padding-top:12px; display:flex; flex-direction:column; gap:8px; font-size:0.9375rem;">
+          <div style="display:flex; justify-content:space-between;">
+            <span class="text-muted">Subtotal</span>
+            <strong id="cart-subtotal">Rs 0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span class="text-muted">Coupon Discount</span>
+            <strong class="text-success" id="cart-discount">- Rs 0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span class="text-muted">Taxes (5% demo rate)</span>
+            <strong id="cart-tax">Rs 0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span class="text-muted">Delivery Charge (Sample)</span>
+            <strong id="cart-delivery">Rs 0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-top:1px solid var(--color-border); padding-top:10px; font-size:1.1rem;">
+            <strong>Total Amount</strong>
+            <strong id="cart-total">Rs 0.00</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+          <a href="/checkout" class="btn btn-primary btn-block btn-lg">Proceed to Checkout</a>
+          <a href="/restaurants" class="btn btn-outline btn-block">Continue Shopping</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer_orders.js') }}"></script>
+{% endblock %}

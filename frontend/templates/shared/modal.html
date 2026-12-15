@@ -1,0 +1,51 @@
+{# Shared Modals: Delivery Location Selector + Single-Restaurant Cart Guard #}
+
+<div class="modal-backdrop" id="fb-location-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fb-location-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h3 id="fb-location-title" style="margin:0;">Select Delivery Location</h3>
+        <p class="text-muted" style="margin:2px 0 0; font-size:0.8125rem;">
+          City &amp; locality options come from configurable sample data (more cities can be added later).
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="fb-location-modal" aria-label="Close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="fb-city-select">City</label>
+        <select id="fb-city-select" class="form-control"></select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" for="fb-locality-select">Haldwani Locality (Sample data)</label>
+        <select id="fb-locality-select" class="form-control"></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" data-close-modal="fb-location-modal">Cancel</button>
+      <button type="button" class="btn btn-primary" id="fb-location-save">Confirm Location</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="fb-replace-cart-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fb-replace-cart-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 id="fb-replace-cart-title" style="margin:0;">Replace items in cart?</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="fb-replace-cart-modal" aria-label="Close">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="fb-replace-cart-message" style="margin:0;">
+        Your cart contains dishes from another restaurant. Each FreshBite cart supports one restaurant at a time.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" data-close-modal="fb-replace-cart-modal">Keep existing cart</button>
+      <button type="button" class="btn btn-primary" id="fb-replace-cart-confirm">Replace cart</button>
+    </div>
+  </div>
+</div>

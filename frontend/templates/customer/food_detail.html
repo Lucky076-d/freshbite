@@ -1,0 +1,19 @@
+{% extends "shared/base_customer.html" %}
+
+{% block content %}
+<section class="section" data-food-id="{{ food_id }}">
+  <div class="container">
+    <div style="margin-bottom:16px;">
+      <a href="/restaurants" id="food-back-link" class="btn btn-ghost btn-sm">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Menu
+      </a>
+    </div>
+
+    <div id="food-detail-container"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+{% endblock %}

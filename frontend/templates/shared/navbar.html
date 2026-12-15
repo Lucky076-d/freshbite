@@ -1,0 +1,76 @@
+<div class="demo-banner">
+  <div class="container demo-banner-inner">
+    <span>
+      <i class="bi bi-info-circle" aria-hidden="true"></i>
+      Phase 1 UI Demonstration — Haldwani sample data stored locally in browser. Not connected to live orders or payments.
+    </span>
+    <div class="demo-banner-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-reset-demo>
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+        <span>Reset demo</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <div class="navbar-left">
+      <a href="/" class="brand-logo" aria-label="FreshBite Home">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="FreshBite" width="36" height="36">
+        <span>FreshBite</span>
+      </a>
+
+      <button type="button" class="location-pill" data-open-location aria-label="Select delivery location">
+        <i class="bi bi-geo-alt-fill text-primary" aria-hidden="true"></i>
+        <span data-location-label>Nainital Road, Haldwani</span>
+        <i class="bi bi-chevron-down text-muted" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="navbar-links" aria-label="Primary navigation">
+      <a href="/" class="nav-link {% if active_nav == 'home' %}is-active{% endif %}">Home</a>
+      <a href="/restaurants" class="nav-link {% if active_nav == 'restaurants' %}is-active{% endif %}">Restaurants</a>
+      <a href="/ai" class="nav-link {% if active_nav == 'ai' %}is-active{% endif %}">AI Previews</a>
+      <a href="/orders/5001/track" class="nav-link {% if active_nav == 'track' %}is-active{% endif %}">Track Demo</a>
+      <a href="/profile" class="nav-link {% if active_nav == 'profile' %}is-active{% endif %}">Profile</a>
+    </nav>
+
+    <div class="navbar-actions">
+      {% include "shared/notification_panel.html" %}
+      <a href="/cart" class="btn btn-outline btn-sm cart-btn" aria-label="View Cart">
+        <i class="bi bi-bag" aria-hidden="true"></i>
+        <span>Cart</span>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+      <a href="/login" class="btn btn-ghost btn-sm">Log in</a>
+      <a href="/register" class="btn btn-primary btn-sm">Sign up</a>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline btn-sm mobile-menu-toggle"
+      id="fb-mobile-toggle"
+      aria-expanded="false"
+      aria-controls="fb-mobile-drawer"
+      aria-label="Toggle navigation menu"
+    >
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="fb-mobile-drawer">
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="/" class="{% if active_nav == 'home' %}is-active{% endif %}">Home</a>
+      <a href="/restaurants" class="{% if active_nav == 'restaurants' %}is-active{% endif %}">Restaurants</a>
+      <a href="/ai" class="{% if active_nav == 'ai' %}is-active{% endif %}">AI Previews</a>
+      <a href="/orders/5001/track" class="{% if active_nav == 'track' %}is-active{% endif %}">Track Demo</a>
+      <a href="/profile" class="{% if active_nav == 'profile' %}is-active{% endif %}">Profile</a>
+      <a href="/cart">Cart (<span data-cart-count>0</span>)</a>
+    </nav>
+    <div style="display:flex; gap:8px;">
+      <a href="/login" class="btn btn-outline btn-block">Log in</a>
+      <a href="/register" class="btn btn-primary btn-block">Sign up</a>
+    </div>
+  </div>
+</header>

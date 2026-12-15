@@ -1,0 +1,13 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import data_table %}
+
+{% block content %}
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Customer &amp; Order Complaints (Sample data)</h2>
+  {{ data_table(["ID", "User", "Order", "Subject", "Status", "Action"], "adm-complaints-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}

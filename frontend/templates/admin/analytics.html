@@ -1,0 +1,22 @@
+{% extends "shared/base_dashboard.html" %}
+{% from "shared/macros.html" import chart_card, data_table %}
+
+{% block content %}
+<div class="charts-grid">
+  {{ chart_card("Revenue Trend (Rs)", "adm-analytics-rev-chart", "Sample platform revenue") }}
+  {{ chart_card("Peak-Hour Order Volume", "adm-peak-hours-chart", "Sample hourly demand curve") }}
+</div>
+
+<div style="margin-bottom:24px;">
+  {{ chart_card("High-Demand Haldwani Areas (Sample data)", "adm-analytics-area-chart", "Orders by Haldwani locality — fictional sample figures") }}
+</div>
+
+<section class="card card-body">
+  <h2 style="font-size:1.15rem; margin-bottom:12px;">Popular Dishes Breakdown (Sample data)</h2>
+  {{ data_table(["Dish", "Kitchen", "Diet", "Price", "Spice Tag"], "adm-analytics-dishes-body") }}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}
